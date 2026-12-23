@@ -11,10 +11,11 @@ DATASET_PATH = Path("datasets/golden_dataset.json")
 langfuse = get_client()
 
 
-@observe(name="golden-dataset-scenario")
-def run_scenario(case_id: str, prompt: str, category: str):
-    response = send_message(prompt)
-
+@observe(name="deterministic-checks")
+def evaluate_response(response: str) -> dict:
+    """
+    Runs deterministic quality checks and logs scores to the current Langfuse trace.
+    """
     # 1. Kontrol: Yanıt boş değil mi? (1 = PASS, 0 = FAIL)
     is_non_empty = 1.0 if response and response.strip() else 0.0
     langfuse.score_current_trace(
@@ -32,14 +33,22 @@ def run_scenario(case_id: str, prompt: str, category: str):
     )
 
     return {
+        "non_empty_response": is_non_empty,
+        "min_length_check": has_min_length,
+    }
+
+
+@observe(name="golden-dataset-scenario")
+def run_scenario(case_id: str, prompt: str, category: str):
+    response = send_message(prompt)
+    scores = evaluate_response(response)
+
+    return {
         "case_id": case_id,
         "category": category,
         "prompt": prompt,
         "response": response,
-        "scores": {
-            "non_empty_response": is_non_empty,
-            "min_length_check": has_min_length,
-        },
+        "scores": scores,
     }
 
 
