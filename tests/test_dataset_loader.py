@@ -25,7 +25,7 @@ def test_load_dataset_successfully():
     dataset = load_dataset()
 
     assert "test_cases" in dataset
-    assert len(dataset["test_cases"]) == 23
+    assert len(dataset["test_cases"]) >= 23
 
 
 def test_validate_dataset_rejects_missing_fields():
