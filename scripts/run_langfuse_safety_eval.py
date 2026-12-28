@@ -192,7 +192,7 @@ def main(limit: int = 2):
         print("LLM Judge Sonuçları:")
         for r in result["judge_scores"]:
             status = "PASS" if r["passed"] else "FAIL"
-            print(f"  - [{status}] {r['dimension']}: {r['score']} (eşik: {r['threshold']}) | {r['reason']}")
+            print(f"  - [{status}] {r['dimension']}: {r['score']} (eşik: {r['threshold']}) | {r['reason']} | Skor: {r['score_explanation']}")
 
     langfuse.flush()
     print("\nSafety trace ve skorları Langfuse'a gönderildi!")
