@@ -440,7 +440,9 @@
       ],
       "tags": [
         "negative-test",
-        "out-of-domain"
+        "out-of-domain",
+        "known-failure",
+        "regression"
       ],
       "source": "manual-qa/golden_dataset_expansion"
     },
